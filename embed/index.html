@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Embed | Evil GDRSD</title>
+  <link rel="stylesheet" href="../_assets/site-enhancements.css">
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .evil-embed-frame {
+      border: 0;
+      display: block;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .evil-embed-error {
+      background: #fff;
+      color: #7e0100;
+      font-weight: 700;
+      left: 16px;
+      padding: 12px;
+      position: fixed;
+      top: 16px;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <p id="evil-embed-error" class="evil-embed-error" role="alert" hidden></p>
+  <iframe id="evil-embed-frame" class="evil-embed-frame" title="Document" loading="eager" hidden></iframe>
+  <script src="../_assets/site-enhancements.js"></script>
+  <script>
+    (function () {
+      var error = document.getElementById('evil-embed-error');
+      var frame = document.getElementById('evil-embed-frame');
+      var rawUrl = new URLSearchParams(location.search).get('url');
+      var allowedHosts = [
+        'gdrsd.org',
+        'www.gdrsd.org',
+        'files-backend.assets.thrillshare.com',
+        'core-docs.s3.amazonaws.com',
+        'core-docs.s3.us-east-1.amazonaws.com',
+        'apptegy-alerts-attachments-production.s3.amazonaws.com',
+        'docs.google.com',
+        'drive.google.com',
+        'www.doe.mass.edu',
+        'attendanceworks.org',
+        'www.attendanceworks.org',
+        'aptg.co',
+        'www.aptg.co',
+        '5il.co',
+        'www.5il.co'
+      ];
+
+      function showError(message) {
+        error.hidden = false;
+        error.textContent = message;
+      }
+
+      if (!rawUrl) {
+        showError('Add an HTTPS document URL from an approved district or document host.');
+        return;
+      }
+
+      var url;
+      try {
+        url = new URL(rawUrl);
+      } catch (parseError) {
+        showError('The document URL is invalid.');
+        return;
+      }
+
+      var hostAllowed = allowedHosts.some(function (host) {
+        return url.hostname === host ||
+          (host === 'gdrsd.org' && url.hostname.endsWith('.gdrsd.org'));
+      });
+      if (url.protocol !== 'https:' || !hostAllowed) {
+        showError('Only HTTPS documents from GDRSD or approved document hosts can be embedded.');
+        return;
+      }
+
+      frame.src = url.href;
+      frame.hidden = false;
+    })();
+  </script>
+</body>
+</html>

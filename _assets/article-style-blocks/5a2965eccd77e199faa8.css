@@ -1,0 +1,1 @@
+.loader[data-v-ce5edd3f]{animation:spin-ce5edd3f .5s linear infinite;border:var(--spinner-border);border-radius:50%;border-top:var(--spinner-borderTop);height:var(--spinner-height);margin:20px auto;width:var(--spinner-width)}@keyframes spin-ce5edd3f{0%{transform:rotate(0)}to{transform:rotate(1turn)}}
