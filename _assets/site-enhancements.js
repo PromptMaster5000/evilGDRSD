@@ -3,12 +3,12 @@
   var menuTemplate = document.getElementById('gd-menu-tpl');
   var schoolsTemplate = document.getElementById('gd-schools-tpl');
   var schools = [
-    ['Groton-Dunstable Regional School District', 'index.html'],
-    ['Boutwell Early Childhood Center', 'o/becc/index.html'],
-    ['Florence Roche Elementary School', 'o/fres/index.html'],
-    ['Swallow Union Elementary School', 'o/sues/index.html'],
-    ['Groton-Dunstable Regional Middle School', 'o/gdrms/index.html'],
-    ['Groton-Dunstable Regional High School', 'o/gdrhs/index.html']
+    ['Evil Groton-Dunstable Regional School District', 'index.html'],
+    ['Evil Boutwell Early Childhood Center', 'o/becc/index.html'],
+    ['Evil Florence Roche Elementary School', 'o/fres/index.html'],
+    ['Evil Swallow Union Elementary School', 'o/sues/index.html'],
+    ['Evil Groton-Dunstable Regional Middle School', 'o/gdrms/index.html'],
+    ['Evil Groton-Dunstable Regional High School', 'o/gdrhs/index.html']
   ];
   var languages = [
     ['Español', 'es'],

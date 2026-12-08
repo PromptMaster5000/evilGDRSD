@@ -1,8 +1,8 @@
 # Evil GDRSD
 
-An independent parody project inspired by the Groton-Dunstable Regional School District website. It is not affiliated with or endorsed by the district.
+An independent parody project inspired by the Evil Groton-Dunstable Regional School District website. It is not affiliated with or endorsed by the district.
 
-The site uses inverse contrast and satirical edits to some news and Live Feed content. The staff directory is not altered.
+The site uses inverse contrast and satirical edits to news and Live Feed content. Staff directory names are replaced with fictional Nog-themed names.
 
 ## GitHub Pages
 
